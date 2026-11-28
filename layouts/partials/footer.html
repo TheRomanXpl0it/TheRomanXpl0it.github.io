@@ -1,0 +1,34 @@
+<footer class="footer">
+    {{- $f := .Site.Params.footer -}}
+    {{- if or $f.author $f.legalName $f.trademark $f.email $f.taxCode $f.runts $f.address $f.copyright $f.topText -}}
+    <div class="footer__inner">
+        <div class="footer__content trx-footer">
+            <div class="trx-footer__line trx-footer__line--identity">
+                <span>{{ $f.legalName | default $f.author }}</span>
+                {{ with $f.trademark }}<span>&copy; {{ . }}</span>{{ end }}
+                {{ with $f.email }}<span class="trx-footer__dot" aria-hidden="true">&bull;</span><a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+            </div>
+            <div class="trx-footer__line trx-footer__line--details">
+                {{ with $f.address }}<span>{{ . }}</span>{{ end }}
+                {{ with $f.taxCode }}<span class="trx-footer__dot" aria-hidden="true">&bull;</span><span class="trx-footer__meta">c.f. {{ . }}</span>{{ end }}
+            </div>
+            {{ with $f.runts }}
+            <div class="trx-footer__line">RUNTS n. {{ . }}</div>
+            {{ end }}
+            {{ if $f.copyright }}
+            <div class="trx-footer__line">{{ .Site.Copyright | safeHTML }}</div>
+            {{ end }}
+            {{ range $f.topText }}
+            <div class="trx-footer__line">{{ . | safeHTML }}</div>
+            {{ end }}
+        </div>
+    </div>
+    {{ end }}
+    {{ with $f.bottomText }}
+    <div class="footer__inner">
+        <div class="footer__content trx-footer">
+            {{ range . }}<div class="trx-footer__line">{{ . | safeHTML }}</div>{{ end }}
+        </div>
+    </div>
+    {{ end }}
+</footer>

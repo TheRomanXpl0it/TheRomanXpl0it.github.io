@@ -1,0 +1,9 @@
+{{- $label := .Get "label" | default "Follow us:" -}}
+{{- with .Page.Site.Params.social -}}
+<div class="trx-social-cta">
+  <span class="trx-social-cta__label">{{ $label }}</span>
+  <span class="trx-social-cta__icons variant">
+    {{- partial "social-icons.html" . -}}
+  </span>
+</div>
+{{- end -}}

@@ -1,0 +1,18 @@
+{{- $logo := .Get "logo" -}}
+{{- $mode := .Get "mode" | default "full" -}}
+{{- $alt := .Get "alt" | default (.Get "name") -}}
+<div class="trx-sponsor{{ if eq $mode "logo" }} trx-sponsor--logo{{ end }}">
+  {{- with .Get "url" -}}
+    <a href="{{ . | safeURL }}" target="_blank" rel="noopener">
+  {{- end -}}
+      <img src="{{ $logo | relURL }}" alt="{{ $alt }}">
+  {{- with .Get "url" -}}
+    </a>
+  {{- end -}}
+  {{- if eq $mode "full" -}}
+    <div class="trx-sponsor__body">
+      <h3>{{ .Get "name" }}</h3>
+      {{- with .Get "description" }}<p>{{ . | markdownify }}</p>{{ end -}}
+    </div>
+  {{- end -}}
+</div>

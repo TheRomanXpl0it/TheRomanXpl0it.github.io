@@ -1,0 +1,23 @@
+{{- $page := .Page -}}
+{{- $image := .Get "image" -}}
+{{- $icon := .Get "icon" -}}
+<article class="trx-card{{ if $image }} trx-card--image{{ end }}">
+  {{- with $image -}}
+    {{- $src := . -}}
+    {{- with resources.Get $src -}}
+      {{- $img := .Resize "900x webp" -}}
+      <img class="trx-card__image" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
+           alt="{{ $.Get "alt" | default "" }}" loading="lazy" decoding="async">
+    {{- else -}}
+      <img class="trx-card__image" src="{{ $src | safeURL }}" alt="{{ $.Get "alt" | default "" }}" loading="lazy" decoding="async">
+    {{- end -}}
+  {{- end -}}
+  <div class="trx-card__body">
+    {{- with .Get "title" -}}
+      <h3>{{ with $icon }}<i class="fa-solid {{ . }}" aria-hidden="true"></i>{{ end }}{{ . }}</h3>
+    {{- else -}}
+      {{- with $icon -}}<i class="fa-solid {{ . }}" aria-hidden="true"></i>{{- end -}}
+    {{- end -}}
+    {{- with .Inner -}}{{ . | $page.RenderString }}{{- end -}}
+  </div>
+</article>

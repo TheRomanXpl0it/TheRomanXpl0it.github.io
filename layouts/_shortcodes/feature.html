@@ -1,0 +1,22 @@
+{{- $page := .Page -}}
+{{- $image := .Get "image" -}}
+{{- $flip := .Get "flip" -}}
+{{- $wide := .Get "wide" -}}
+<article class="trx-feature{{ if $flip }} trx-feature--flip{{ end }}{{ if $wide }} trx-feature--wide{{ end }}">
+  <div class="trx-feature__media">
+    {{- with $image -}}
+      {{- $src := . -}}
+      {{- with resources.Get $src -}}
+        {{- $img := .Resize "520x webp" -}}
+        <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
+             alt="{{ $.Get "alt" | default "" }}" loading="lazy" decoding="async">
+      {{- else -}}
+        <img src="{{ $src | safeURL }}" alt="{{ $.Get "alt" | default "" }}" loading="lazy" decoding="async">
+      {{- end -}}
+    {{- end -}}
+  </div>
+  <div class="trx-feature__body">
+    {{- with .Get "title" -}}<h3>{{ . }}</h3>{{- end -}}
+    {{- with .Inner -}}{{ . | $page.RenderString }}{{- end -}}
+  </div>
+</article>

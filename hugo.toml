@@ -12,7 +12,7 @@ publishDir = "public"
 buildDrafts = false
 buildFuture = false
 buildExpired = false
-canonifyURLs = true
+canonifyURLs = false # keep local previews working; use absURL/absLangURL where absolute links are needed
 enableRobotsTXT = true
 enableEmoji = true
 enableMissingTranslationPlaceholders = false
@@ -126,7 +126,7 @@ content = 0.5
 
 [params.author]
 name = "TRX"
-email = "info@theromanxpl0.it"
+email = "hello@theromanxpl0.it"
 category = "members"
 
 # Custom footer
@@ -134,10 +134,15 @@ category = "members"
 #
 [params.footer]
 trademark = 2026
-rss = true
-copyright = true
+rss = false # RSS is in the homepage social icon row instead
+copyright = false # hide the CC BY-NC footer text; the copyright notice above is enough
 author = "TRX APS"
+legalName = "TheRomanXpl0it APS"
+email = "hello@theromanxpl0.it"
+legalForm = "Associazione di Promozione Sociale (APS) - non-profit, Italy"
 taxCode = "90103860582"
+runts = "" # TODO: fill with the RUNTS registration number once available
+address = "Via Mura dei Francesi 23, Ciampino"
 topText = []
 bottomText = []
 
@@ -195,15 +200,19 @@ url = "https://x.com/TheRomanXpl0it"
 
 [[params.social]]
 name = "mail"
-url = "mailto:info@theromanxpl0.it"
+url = "mailto:hello@theromanxpl0.it"
 
-[[params.social]]
-name = "telegram"
-url = "https://t.me/TheRomanChat"
+#[[params.social]]
+#name = "telegram"
+#url = "https://t.me/TheRomanChat"
 
 [[params.social]]
 name = "ctftime"
 url = "https://ctftime.org/team/46516/"
+
+[[params.social]]
+name = "rss"
+url = "https://theromanxpl0.it/posts/index.xml"
 
 [menu]
 [[menu.main]]

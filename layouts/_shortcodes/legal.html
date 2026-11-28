@@ -1,0 +1,20 @@
+<dl class="trx-legal">
+  {{- with (.Site.Params.footer.legalName | default .Site.Params.footer.author) -}}
+    <dt>Legal name</dt><dd>{{ . }}</dd>
+  {{- end -}}
+  {{- with .Site.Params.footer.legalForm -}}
+    <dt>Legal status</dt><dd>{{ . }}</dd>
+  {{- end -}}
+  {{- with .Site.Params.footer.taxCode -}}
+    <dt>Tax ID (Codice Fiscale)</dt><dd>{{ . }}</dd>
+  {{- end -}}
+  {{- with .Site.Params.footer.runts -}}
+    <dt>RUNTS registration</dt><dd>{{ . }}</dd>
+  {{- end -}}
+  {{- with .Site.Params.footer.address -}}
+    <dt>Registered office</dt><dd>{{ . }}</dd>
+  {{- end -}}
+  {{- with (.Site.Params.footer.email | default "hello@theromanxpl0.it") -}}
+    <dt>Contact</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd>
+  {{- end -}}
+</dl>
