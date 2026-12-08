@@ -1,0 +1,8 @@
+<section class="trx-timeline-section">
+  {{- with .Get "title" -}}
+    <h2 id="{{ . | anchorize }}">{{ . | markdownify }}</h2>
+  {{- end -}}
+  <div class="trx-timeline">
+    {{ .Inner }}
+  </div>
+</section>

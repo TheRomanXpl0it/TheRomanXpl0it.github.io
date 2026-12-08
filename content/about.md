@@ -27,27 +27,28 @@ After a quieter period, new members won [CyberChallenge.IT](https://cyberchallen
 We formally established TheRomanXpl0it APS as a non-profit, with members across Italy. We also organized our first in-person CTF, **TORX**, together with TOH.
 {{< /feature >}}
 
+{{< timeline title="Who we are — timeline experiment" >}}
+
+{{< timeline-item year="2017–18" title="Origins, 2017–18" image="logo/TRX.png" alt="TheRomanXpl0it logo, used as a temporary placeholder for an early team photo" >}}
+Born in Rome as a student CTF team, we helped shape [CyberChallenge.IT](https://cyberchallenge.it) and, in the early years, worked with the joint team [mhackeroni](https://mhackeroni.it/). TheRomanXpl0it operates independently. Members learned by competing, then taught others.
+{{< /timeline-item >}}
+
+{{< timeline-item year="2023" title="2023 — resurgence" image="logo/TRX_minimal.png" alt="TheRomanXpl0it logo, used as a temporary placeholder for a 2023 team photo" >}}
+After a quieter period, new members won [CyberChallenge.IT](https://cyberchallenge.it) for the first time — then held the title for three years. We kept mentoring others and ran our first bootcamp.
+{{< /timeline-item >}}
+
+{{< timeline-item year="2026" title="2026 — an APS" image="logo/TRX_smooth.png" alt="TheRomanXpl0it logo, used as a temporary placeholder for a recent team photo" >}}
+We formally established TheRomanXpl0it APS as a non-profit, with members across Italy. We also organized our first in-person CTF, **TORX**, together with TOH.
+{{< /timeline-item >}}
+
+{{< /timeline >}}
+
 ## What we do
 
-{{< cards >}}
-
-{{< card title="CyberBootcamp" icon="fa-graduation-cap" >}}
-A hands-on introductory bootcamp that brings beginners into cybersecurity through guided, CTF-style challenges and peer mentorship.
-{{< /card >}}
-
-{{< card title="CyberChallenge.IT" icon="fa-graduation-cap" >}}
-We manage and support the organization of the Sapienza node since the first edition of the event.
-{{< /card >}}
-
-{{< card title="TRX CTF" icon="fa-flag-checkered" >}}
-Our own online CTF, designed to give players of all levels a friendly but serious competition.
-{{< /card >}}
-
-{{< card title="CyberCup" icon="fa-graduation-cap" >}}
-Participant
-{{< /card >}}
-
-{{< /cards >}}
+- **CyberBootcamp** — A hands-on introductory bootcamp that brings beginners into cybersecurity through guided, CTF-style challenges and peer mentorship.
+- **CyberChallenge.IT** — We manage and support the organization of the Sapienza node since the first edition of the event.
+- **TRX CTF** — Our own online CTF, designed to give players of all levels a friendly but serious competition.
+- **CyberCup** — Participant.
 
 We also organize many other events, in particular to play competitive CTFs.
 

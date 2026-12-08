@@ -1,0 +1,25 @@
+{{- $page := .Page -}}
+{{- $image := .Get "image" -}}
+{{- $year := .Get "year" -}}
+{{- $title := .Get "title" -}}
+<article class="trx-timeline__item">
+  <div class="trx-timeline__media">
+    {{- with $image -}}
+      {{- $src := . -}}
+      {{- with resources.Get $src -}}
+        {{- $img := .Resize "900x webp" -}}
+        <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
+             alt="{{ $.Get "alt" | default "" }}" loading="lazy" decoding="async">
+      {{- else -}}
+        <img src="{{ $src | safeURL }}" alt="{{ $.Get "alt" | default "" }}" loading="lazy" decoding="async">
+      {{- end -}}
+    {{- end -}}
+  </div>
+  <div class="trx-timeline__axis">
+    {{- with $year -}}<span class="trx-timeline__year">{{ . }}</span>{{- end -}}
+  </div>
+  <div class="trx-timeline__body">
+    {{- with $title -}}<h3>{{ . }}</h3>{{- end -}}
+    {{- with .Inner -}}{{ . | $page.RenderString }}{{- end -}}
+  </div>
+</article>

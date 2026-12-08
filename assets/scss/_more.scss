@@ -60,48 +60,6 @@
   font-size: 2em;
 }
 
-/* About page cards: wrap evenly and centre any short final row */
-.trx-cards {
-  --trx-card-gap: 1rem;
-  --trx-card-width: #{"calc(33.333% - 0.667rem)"};
-
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--trx-card-gap);
-
-  > .trx-card {
-    flex: 0 1 var(--trx-card-width);
-    min-width: 12rem;
-    max-width: 100%;
-  }
-
-  /* Pick a per-row count that avoids orphan cards: 4 -> 2-2, 5 -> 3-2, etc. */
-  &:has(> .trx-card:nth-child(1):last-child) { --trx-card-width: 100%; }
-  &:has(> .trx-card:nth-child(2):last-child) { --trx-card-width: #{"calc(50% - 0.5rem)"}; }
-  &:has(> .trx-card:nth-child(3):last-child) { --trx-card-width: #{"calc(33.333% - 0.667rem)"}; }
-  &:has(> .trx-card:nth-child(4):last-child) { --trx-card-width: #{"calc(50% - 0.5rem)"}; }
-  &:has(> .trx-card:nth-child(5):last-child) { --trx-card-width: #{"calc(33.333% - 0.667rem)"}; }
-  &:has(> .trx-card:nth-child(6):last-child) { --trx-card-width: #{"calc(33.333% - 0.667rem)"}; }
-  &:has(> .trx-card:nth-child(7):last-child) { --trx-card-width: #{"calc(25% - 0.75rem)"}; }
-  &:has(> .trx-card:nth-child(8):last-child) { --trx-card-width: #{"calc(25% - 0.75rem)"}; }
-  &:has(> .trx-card:nth-child(9):last-child) { --trx-card-width: #{"calc(33.333% - 0.667rem)"}; }
-
-  @media #{$media-size-tablet} {
-    &,
-    &:has(> .trx-card:nth-child(n):last-child) {
-      --trx-card-width: #{"calc(50% - 0.5rem)"};
-    }
-  }
-
-  @media #{$media-size-phone} {
-    &,
-    &:has(> .trx-card:nth-child(n):last-child) {
-      --trx-card-width: 100%;
-    }
-  }
-}
-
 .trx-card {
   //padding: 1.25rem;
   //border: 1px solid rgba(128, 128, 128, 0.35);
@@ -228,7 +186,8 @@
 }
 
 /* Stronger section headings without touching the theme */
-.post-content > h2 {
+.post-content > h2,
+.trx-timeline-section > h2 {
   font-size: 1.9rem;
   font-weight: 700;
   line-height: 1.2;
@@ -405,6 +364,239 @@
         order: 1;
       }
     }
+  }
+}
+
+/* Experimental central-axis timeline */
+.trx-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  margin: 0.5em 0;
+  padding: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: rgba(128, 128, 128, 0.35);
+  }
+
+  &__item {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      z-index: 0;
+      width: 1.25rem;
+      height: 1px;
+      background: rgba(128, 128, 128, 0.45);
+    }
+
+    &::before {
+      left: calc(50% - 1.25rem);
+    }
+
+    &::after {
+      right: calc(50% - 1.25rem);
+    }
+
+    &:nth-child(even) {
+      .trx-timeline__media {
+        grid-column: 3;
+      }
+
+      .trx-timeline__body {
+        grid-column: 1;
+      }
+    }
+  }
+
+  &__media {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: 16rem;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 0.75rem;
+    }
+  }
+
+  &__axis {
+    position: relative;
+    z-index: 2;
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 1;
+      width: 0.65rem;
+      height: 0.65rem;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: $accent-color;
+    }
+  }
+
+  &__year {
+    position: absolute;
+    top: calc(50% + 0.55rem);
+    left: 50%;
+    z-index: 2;
+    transform: translateX(-50%);
+    padding: 0.15rem 0.45rem;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 999px;
+    color: $accent-color;
+    background: $light-background;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+
+    @media (prefers-color-scheme: dark) {
+      background: $dark-background;
+    }
+
+    @media (prefers-color-scheme: light) {
+      background: $light-background;
+    }
+
+    [data-theme=dark] & {
+      background: $dark-background;
+    }
+
+    [data-theme=light] & {
+      background: $light-background;
+    }
+  }
+
+  &__body {
+    grid-column: 3;
+    grid-row: 1;
+    min-width: 0;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    background: rgba(128, 128, 128, 0.07);
+
+    h3 {
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+      font-size: 1.15rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  /* Let the timeline use the free space beside the article column */
+  @media (min-width: 1100px) {
+    --trx-timeline-width: #{"min(1180px, calc(100vw - 4rem))"};
+
+    width: var(--trx-timeline-width);
+    margin-left: #{"calc(50% - var(--trx-timeline-width) / 2)"};
+  }
+
+  @media #{$media-size-tablet} {
+    gap: 0.5em;
+
+    &::before {
+      left: 1.25rem;
+      transform: none;
+    }
+
+    &__item,
+    &__item:nth-child(even) {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      align-items: start;
+      gap: 1rem;
+
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+
+    &__axis,
+    &__item:nth-child(even) &__axis {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      align-self: stretch;
+
+      &::before {
+        top: 1.5rem;
+      }
+    }
+
+    &__year {
+      top: calc(1.5rem + 0.55rem);
+      width: max-content;
+      max-width: none;
+      padding: 0.1rem 0.3rem;
+      font-size: 0.6rem;
+      line-height: 1.1;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    &__media,
+    &__item:nth-child(even) &__media {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    &__body,
+    &__item:nth-child(even) &__body {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+
+  @media #{$media-size-phone} {
+    gap: 0.5em;
+    margin: 0.5em 0;
+
+    &__body {
+      padding: 1rem;
+    }
+  }
+}
+
+/* The experimental timeline is too cramped on small phones */
+@media #{$media-size-phone} {
+  .trx-timeline-section {
+    display: none;
   }
 }
 
